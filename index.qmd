@@ -194,16 +194,20 @@ The resulting node list assigns each detected account to a community. The detect
 
 ```{r}
 #| label: plot-communities
+p1 <- coorsim::plot_communities(coord, palette_option = "D", start_color = .2, end_color = .8)
+```
+
+```{r}
+#| label: plot-communities-space
 #| fig-width: 12
 #| fig-height: 10
 #| warning: false
 #| code-fold: true
-#| code-summary: "Show the code"
-p <- plot_communities(coord, palette_option = "D", start_color = .2, end_color = .8)
+#| code-summary: "Show additional code"
 # More space around each network, so the outlines are not cut off (display only)
-for (i in seq_along(p)) p[[i]][[1]] <- p[[i]][[1]] +
+for (i in seq_along(p1)) p1[[i]][[1]] <- p1[[i]][[1]] +
   scale_x_continuous(expand = expansion(mult = 0.2)) + scale_y_continuous(expand = expansion(mult = 0.2))
-p
+p1
 ```
 
 
@@ -247,16 +251,21 @@ coord$community_labels[, .(community, label, description)]
 
 ```{r}
 #| label: plot-labelled
+# Plot Communities
+p2 <- coorsim::plot_communities(coord, palette_option = "D", start_color = .2, end_color = .8)
+```
+
+```{r}
+#| label: plot-labelled-space
 #| fig-width: 12
 #| fig-height: 10
 #| warning: false
 #| code-fold: true
-#| code-summary: "Show the code"
-p <- plot_communities(coord, palette_option = "D", start_color = .2, end_color = .8)
+#| code-summary: "Show additional code"
 # More space around each network, so the outlines are not cut off (display only)
-for (i in seq_along(p)) p[[i]][[1]] <- p[[i]][[1]] +
+for (i in seq_along(p2)) p2[[i]][[1]] <- p2[[i]][[1]] +
   scale_x_continuous(expand = expansion(mult = 0.2)) + scale_y_continuous(expand = expansion(mult = 0.2))
-p
+p2
 ```
 
 ## 3.5. Using coorsim to assess data quality
