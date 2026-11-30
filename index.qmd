@@ -338,15 +338,15 @@ ggplot(grid[order(min_simil, time_window)],
   geom_vline(xintercept = 180, colour = "grey60") +
   geom_line(linewidth = 0.8, position = jit) +
   geom_point(position = jit) +
-  scale_x_continuous(breaks = c(10, 30, 60, 120, 180, 300, 600)) +
+  scale_x_log10(breaks = c(10, 30, 60, 120, 180, 300, 600)) +
   scale_y_continuous(breaks = 0:10) +
   scale_colour_brewer(palette = "Dark2") +
   scale_linetype_manual(values = c("solid", "dashed", "solid", "dotted")) +
-  labs(x = "Time window (seconds)", y = "No. accounts flagged",
+  labs(x = "Time window (seconds, log scale)", y = "No. accounts flagged",
        colour = "Similarity threshold", linetype = "Similarity threshold")
 ```
 
-The grey vertical line marks the time window of 180 seconds used above. The lines are shifted slightly, so that overlapping lines stay visible. Across these settings, the number of flagged accounts ranges from none to all. The number of flagged accounts depends mainly on the time window. The lines for thresholds 0.925 and 0.95 overlap, because the detected pairs are copies.
+The grey vertical line marks the time window of 180 seconds used above. The time window axis uses a log scale, so that the short windows (10, 30 and 60 seconds) can be shown more clearly. The lines are shifted slightly (using jitter), so that overlapping lines stay more visible. the number of flagged accounts ranges from none to all. The number of flagged accounts depends mainly on the time window. The lines for thresholds 0.925 and 0.95 overlap, because the detected pairs are copies.
 
 ## 3.6. Applying coorsim to your own data
 
