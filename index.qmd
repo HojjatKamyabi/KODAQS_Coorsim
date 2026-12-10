@@ -392,140 +392,48 @@ sessionInfo()
 
 # Self-assessment quiz
 
-## Option 1: Show answer
-
-**Q1. What does coorsim detect?**
-
-1. False information
-2. Accounts that post similar content within a short time
-3. Bots
-4. Accounts that share the same URL
-
-<details><summary>Show answer</summary>2 (section 4)</details>
-
-**Q2. How is coorsim different from CooRTweet?**
-
-1. It does not use a time window
-2. It only works with Twitter data
-3. It does not need the text of the posts
-4. It compares the meaning of posts
-
-<details><summary>Show answer</summary>4 (section 1)</details>
-
-**Q3. When are two posts counted as similar in this tutorial?**
-
-1. Posted within 180 seconds, with a similarity of at least 0.925
-2. Posted on the same day
-3. Posted by accounts that follow each other
-4. They contain the same hashtag
-
-<details><summary>Show answer</summary>1 (section 3.2)</details>
-
-**Q4. Which side of the Total Error Framework does coordinated behavior affect?**
-
-1. Only representation
-2. Only measurement
-3. Both representation and measurement
-4. Neither
-
-<details><summary>Show answer</summary>3 (section 1)</details>
-
-**Q5. Why can flagged posts be removed before a topic or sentiment analysis?**
-
-1. To make the analysis faster
-2. So that coordinated accounts do not drive the results
-3. Because flagged posts are always false
-4. Because coorsim requires it
-
-<details><summary>Show answer</summary>2 (section 3.5)</details>
-
-## Option 2: Instant feedback
-
 ```{=html}
-<div class="quiz2"><p><b>Q1. What does coorsim detect?</b></p>
-<label><input type="radio" name="quiz2-1" value="1"> 1. False information</label><br>
-<label><input type="radio" name="quiz2-1" value="2"> 2. Accounts that post similar content within a short time</label><br>
-<label><input type="radio" name="quiz2-1" value="3"> 3. Bots</label><br>
-<label><input type="radio" name="quiz2-1" value="4"> 4. Accounts that share the same URL</label><br>
+<div class="quiz"><p><b>Q1. What does coorsim detect?</b></p>
+<label><input type="radio" name="quiz-1" value="1"> 1. False information</label><br>
+<label><input type="radio" name="quiz-1" value="2"> 2. Accounts that post similar content within a short time</label><br>
+<label><input type="radio" name="quiz-1" value="3"> 3. Bots</label><br>
+<label><input type="radio" name="quiz-1" value="4"> 4. Accounts that share the same URL</label><br>
 <p></p></div>
-<div class="quiz2"><p><b>Q2. How is coorsim different from CooRTweet?</b></p>
-<label><input type="radio" name="quiz2-2" value="1"> 1. It does not use a time window</label><br>
-<label><input type="radio" name="quiz2-2" value="2"> 2. It only works with Twitter data</label><br>
-<label><input type="radio" name="quiz2-2" value="3"> 3. It does not need the text of the posts</label><br>
-<label><input type="radio" name="quiz2-2" value="4"> 4. It compares the meaning of posts</label><br>
+<div class="quiz"><p><b>Q2. How is coorsim different from CooRTweet?</b></p>
+<label><input type="radio" name="quiz-2" value="1"> 1. It does not use a time window</label><br>
+<label><input type="radio" name="quiz-2" value="2"> 2. It only works with Twitter data</label><br>
+<label><input type="radio" name="quiz-2" value="3"> 3. It does not need the text of the posts</label><br>
+<label><input type="radio" name="quiz-2" value="4"> 4. It compares the meaning of posts</label><br>
 <p></p></div>
-<div class="quiz2"><p><b>Q3. When are two posts counted as similar in this tutorial?</b></p>
-<label><input type="radio" name="quiz2-3" value="1"> 1. Posted within 180 seconds, with a similarity of at least 0.925</label><br>
-<label><input type="radio" name="quiz2-3" value="2"> 2. Posted on the same day</label><br>
-<label><input type="radio" name="quiz2-3" value="3"> 3. Posted by accounts that follow each other</label><br>
-<label><input type="radio" name="quiz2-3" value="4"> 4. They contain the same hashtag</label><br>
+<div class="quiz"><p><b>Q3. When are two posts counted as similar in this tutorial?</b></p>
+<label><input type="radio" name="quiz-3" value="1"> 1. Posted within 180 seconds, with a similarity of at least 0.925</label><br>
+<label><input type="radio" name="quiz-3" value="2"> 2. Posted on the same day</label><br>
+<label><input type="radio" name="quiz-3" value="3"> 3. Posted by accounts that follow each other</label><br>
+<label><input type="radio" name="quiz-3" value="4"> 4. They contain the same hashtag</label><br>
 <p></p></div>
-<div class="quiz2"><p><b>Q4. Which side of the Total Error Framework does coordinated behavior affect?</b></p>
-<label><input type="radio" name="quiz2-4" value="1"> 1. Only representation</label><br>
-<label><input type="radio" name="quiz2-4" value="2"> 2. Only measurement</label><br>
-<label><input type="radio" name="quiz2-4" value="3"> 3. Both representation and measurement</label><br>
-<label><input type="radio" name="quiz2-4" value="4"> 4. Neither</label><br>
+<div class="quiz"><p><b>Q4. Which side of the Total Error Framework does coordinated behavior affect?</b></p>
+<label><input type="radio" name="quiz-4" value="1"> 1. Only representation</label><br>
+<label><input type="radio" name="quiz-4" value="2"> 2. Only measurement</label><br>
+<label><input type="radio" name="quiz-4" value="3"> 3. Both representation and measurement</label><br>
+<label><input type="radio" name="quiz-4" value="4"> 4. Neither</label><br>
 <p></p></div>
-<div class="quiz2"><p><b>Q5. Why can flagged posts be removed before a topic or sentiment analysis?</b></p>
-<label><input type="radio" name="quiz2-5" value="1"> 1. To make the analysis faster</label><br>
-<label><input type="radio" name="quiz2-5" value="2"> 2. So that coordinated accounts do not drive the results</label><br>
-<label><input type="radio" name="quiz2-5" value="3"> 3. Because flagged posts are always false</label><br>
-<label><input type="radio" name="quiz2-5" value="4"> 4. Because coorsim requires it</label><br>
+<div class="quiz"><p><b>Q5. Why can flagged posts be removed before a topic or sentiment analysis?</b></p>
+<label><input type="radio" name="quiz-5" value="1"> 1. To make the analysis faster</label><br>
+<label><input type="radio" name="quiz-5" value="2"> 2. So that coordinated accounts do not drive the results</label><br>
+<label><input type="radio" name="quiz-5" value="3"> 3. Because flagged posts are always false</label><br>
+<label><input type="radio" name="quiz-5" value="4"> 4. Because coorsim requires it</label><br>
 <p></p></div>
+<p><button type="button" id="quiz-check">Check</button></p>
+<p id="quiz-result"></p>
 <script>
-document.querySelectorAll(".quiz2").forEach(function (q, i) {
-  q.addEventListener("change", function (e) {
-    var a = [2, 4, 1, 3, 2], s = ["4", "1", "3.2", "1", "3.5"];
-    q.lastElementChild.textContent = e.target.value == a[i] ? "Correct" : "Incorrect, see section " + s[i];
-  });
-});
-</script>
-```
-
-## Option 3: Score
-
-```{=html}
-<div class="quiz3"><p><b>Q1. What does coorsim detect?</b></p>
-<label><input type="radio" name="quiz3-1" value="1"> 1. False information</label><br>
-<label><input type="radio" name="quiz3-1" value="2"> 2. Accounts that post similar content within a short time</label><br>
-<label><input type="radio" name="quiz3-1" value="3"> 3. Bots</label><br>
-<label><input type="radio" name="quiz3-1" value="4"> 4. Accounts that share the same URL</label><br>
-<p></p></div>
-<div class="quiz3"><p><b>Q2. How is coorsim different from CooRTweet?</b></p>
-<label><input type="radio" name="quiz3-2" value="1"> 1. It does not use a time window</label><br>
-<label><input type="radio" name="quiz3-2" value="2"> 2. It only works with Twitter data</label><br>
-<label><input type="radio" name="quiz3-2" value="3"> 3. It does not need the text of the posts</label><br>
-<label><input type="radio" name="quiz3-2" value="4"> 4. It compares the meaning of posts</label><br>
-<p></p></div>
-<div class="quiz3"><p><b>Q3. When are two posts counted as similar in this tutorial?</b></p>
-<label><input type="radio" name="quiz3-3" value="1"> 1. Posted within 180 seconds, with a similarity of at least 0.925</label><br>
-<label><input type="radio" name="quiz3-3" value="2"> 2. Posted on the same day</label><br>
-<label><input type="radio" name="quiz3-3" value="3"> 3. Posted by accounts that follow each other</label><br>
-<label><input type="radio" name="quiz3-3" value="4"> 4. They contain the same hashtag</label><br>
-<p></p></div>
-<div class="quiz3"><p><b>Q4. Which side of the Total Error Framework does coordinated behavior affect?</b></p>
-<label><input type="radio" name="quiz3-4" value="1"> 1. Only representation</label><br>
-<label><input type="radio" name="quiz3-4" value="2"> 2. Only measurement</label><br>
-<label><input type="radio" name="quiz3-4" value="3"> 3. Both representation and measurement</label><br>
-<label><input type="radio" name="quiz3-4" value="4"> 4. Neither</label><br>
-<p></p></div>
-<div class="quiz3"><p><b>Q5. Why can flagged posts be removed before a topic or sentiment analysis?</b></p>
-<label><input type="radio" name="quiz3-5" value="1"> 1. To make the analysis faster</label><br>
-<label><input type="radio" name="quiz3-5" value="2"> 2. So that coordinated accounts do not drive the results</label><br>
-<label><input type="radio" name="quiz3-5" value="3"> 3. Because flagged posts are always false</label><br>
-<label><input type="radio" name="quiz3-5" value="4"> 4. Because coorsim requires it</label><br>
-<p></p></div>
-<p><button type="button" id="quiz3-check">Check</button></p>
-<p id="quiz3-result"></p>
-<script>
-document.getElementById("quiz3-check").addEventListener("click", function () {
+document.getElementById("quiz-check").addEventListener("click", function () {
   var a = [2, 4, 1, 3, 2], s = ["4", "1", "3.2", "1", "3.5"], right = 0;
-  document.querySelectorAll(".quiz3").forEach(function (q, i) {
+  document.querySelectorAll(".quiz").forEach(function (q, i) {
     var c = q.querySelector("input:checked"), ok = c && c.value == a[i];
     if (ok) right++;
     q.lastElementChild.textContent = ok ? "Correct" : "Answer: " + a[i] + " (section " + s[i] + ")";
   });
-  document.getElementById("quiz3-result").textContent = right + " of 5 correct";
+  document.getElementById("quiz-result").textContent = right + " of 5 correct";
 });
 </script>
 ```
