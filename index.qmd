@@ -39,9 +39,9 @@ large language models.
 
 Social media platforms are a major source of digital behavioral data for the social sciences. Researchers usually treat the posts and accounts they collect as traces of genuine individual behavior. However, some of this activity is not what it seems. Coordinated social media manipulation (CSMM) is “the orchestrated activity of multiple accounts to increase content visibility and deceive audiences” [@thiele_attributing_2026, p. 3759]. Such campaigns amplify messages, simulate grassroots support, or try to steer public debate [@giglietto2020takes]. If they go undetected, analyses that count posts, measure the salience of topics, or estimate public opinion from online discourse can be heavily distorted.
 
-From a data quality perspective, coordinated behavior affects both sides of the Total Error Framework for digital traces [@sen2021total]. On the representation side, a coordinated network means several accounts do not stand for independent users, so the units being studied are not what they seem. On the measurement side, repeated and amplified content inflates the apparent prevalence of certain messages. Detecting coordination is therefore a matter of data quality and not only a research question in its own right.
+From a data quality perspective, coordinated behavior affects both sides of the Total Error Framework for Digital Traces of Human Behavior on Online Platforms (TED-on) [@sen2021total]. On the representation side, a coordinated network means several accounts are controlled by the same actor, so they no longer map one-to-one onto independent users. On the measurement side, coordinated posts and shares no longer reflect the construct they are often taken to measure, which inflates the apparent prevalence of certain messages. Detecting coordination is therefore a matter of data quality and not only a research question in its own right.
 
-Existing tools such as CooRTweet [@righetti_coortweet_2025] detect coordination by looking for accounts that share identical objects, such as the same URL, hashtag, or retweet, within short time windows. Coordinated campaigns increasingly vary their wording, though, especially when the content is generated or paraphrased with large language models. Such campaigns escape exact-match approaches.
+Existing tools such as CooRTweet [@righetti_coortweet_2025] detect coordination by looking for accounts that share identical objects, such as the same URL, hashtag, or retweet, within short time windows. Coordinated campaigns increasingly vary their wording, though, especially when the content is generated or paraphrased with large language models (LLMs). Such campaigns escape exact-match approaches.
 The R package [coorsim](https://github.com/thieled/coorsim) closes this gap. It embeds posts with transformer language models and flags pairs of posts by different accounts that are semantically highly similar and published within a short time window. From these co-similar posts, it builds a network of accounts and detects communities of likely coordinated users. Local LLMs can then label these communities to support their interpretation.
 
 This tutorial shows the full coorsim workflow on a toy dataset. It covers computing embeddings, detecting co-similar posts, identifying coordinated communities, and labeling them. It also discusses how parameter choices, such as the time window and the similarity threshold, affect the results.
@@ -55,6 +55,8 @@ First, we create a toy dataset: 100 Tweets by 10 users. 5 out of the 10 users en
 
 ```{r}
 #| label: load-data
+#| message: false
+#| warning: false
 #| file: scripts/make_toy_data.R
 ```
 
@@ -85,7 +87,7 @@ library(ggplot2)
 ::: callout-note
 ## Precomputed results
 
-Generating embeddings requires Python and PyTorch and works best with GPU support for larger datasets. Running the labeling pipeline also requires a local Ollama service. To keep this tutorial reproducible in environments without a GPU, the repository includes precomputed embeddings and labels. The scripts in `scripts/` can be used to regenerate these files.
+Generating embeddings requires Python and PyTorch and works best with GPU support for larger datasets. Running the labeling pipeline also requires a local Ollama service. To make this tutorial runnable without a GPU or Ollama, and to ensure identical results across runs, the repository includes precomputed embeddings and LLM labels. To regenerate them, run `scripts/make_embeddings.R` first and then `scripts/make_labels.R`.
 :::
 
 # 3. Tool application {#tool-application}
@@ -270,7 +272,7 @@ p2
 
 ## 3.5. Using coorsim to assess data quality
 
-Coordinated activity is a possible source of measurement error in social media data used for social science research. It can increase the risk of bias in sentiment and prevalence estimates if left undetected.
+If left undetected, coordinated activity can introduce both representation and measurement errors, because coordinated accounts do not correspond to independent users and their posts do not reflect organic expression. This can bias estimates such as the prevalence of certain messages or the sentiment of public debate.
 
 ### Share of flagged posts and accounts
 
