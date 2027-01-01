@@ -132,7 +132,7 @@ emb_file <- list.files(path = "data/emb", pattern = ".h5$", full.names = T)[1]
 
 ## 3.2. Detecting similar posts
 
-The next step identifies posts that are similar and were published within a short time period. Posts must occur within 180 seconds and have a cosine similarity of at least 0.925. The minimum participation value is set to 1. These settings are kept fixed during the analysis.
+The next step identifies posts that are similar and were published within a short time period. Posts must occur within 180 seconds and have a cosine similarity of at least 0.875. The minimum participation value is set to 1. These settings are kept fixed during the analysis.
 
 ```{r}
 #| label: cosimilarity
@@ -140,7 +140,7 @@ sim_dt <- detect_cosimilarity(
   data = tweets_df,
   embeddings = emb_file,
   time_window = 180,
-  min_simil = 0.925,
+  min_simil = 0.875,
   min_participation = 1,
   post_id = "post_id",
   account_id = "account_id",
@@ -151,7 +151,7 @@ sim_dt <- detect_cosimilarity(
 head(sim_dt[, .(account_id, account_id_y, similarity, time_diff)])
 ```
 
-Each row represents a relationship between posts from two accounts. The displayed columns identify the participating accounts, their similarity, and the time difference between their posts. A qualifying pair is evidence of co-similar posting behavior. The figure shows every pair of posts published within 10 minutes. The dashed lines mark the two settings used above: the vertical line is the time window of 180 seconds (`time_window`), and the horizontal line is the similarity threshold of 0.925 (`min_simil`). The shaded area marks the pairs that coorsim detects.
+Each row represents a relationship between posts from two accounts. The displayed columns identify the participating accounts, their similarity, and the time difference between their posts. A qualifying pair is evidence of co-similar posting behavior. The figure shows every pair of posts published within 10 minutes. The dashed lines mark the two settings used above: the vertical line is the time window of 180 seconds (`time_window`), and the horizontal line is the similarity threshold of 0.875 (`min_simil`). The shaded area marks the pairs that coorsim detects.
 
 ```{r}
 #| label: plot-pairs
@@ -164,17 +164,17 @@ all_pairs[, pair := fifelse(grepl("coord", account_id) & grepl("coord", account_
                     fifelse(grepl("normal", account_id) & grepl("normal", account_id_y), "both normal", "mixed"))]
 
 ggplot(all_pairs, aes(as.numeric(time_diff), similarity, colour = pair)) +
-  annotate("rect", xmin = 0, xmax = 180, ymin = 0.925, ymax = 1.01, alpha = 0.15) +
+  annotate("rect", xmin = 0, xmax = 180, ymin = 0.875, ymax = 1.01, alpha = 0.15) +
   geom_point(alpha = 0.7) +
   geom_vline(xintercept = 180, linetype = 2) +
-  geom_hline(yintercept = 0.925, linetype = 2) +
+  geom_hline(yintercept = 0.875, linetype = 2) +
   annotate("text", x = 185, y = 0.96, label = "time_window = 180", hjust = 0) +
-  annotate("text", x = 600, y = 0.92, label = "min_simil = 0.925", hjust = 1, vjust = 1) +
+  annotate("text", x = 600, y = 0.87, label = "min_simil = 0.875", hjust = 1, vjust = 1) +
   scale_colour_brewer(palette = "Dark2") +
   labs(x = "Seconds between the two posts", y = "Cosine similarity", colour = "Accounts")
 ```
 
-In the toy data, all `r all_pairs[similarity >= 0.925 & time_diff <= 180, .N]` detected pairs are identical copies. Posts that express the same message in different words reach a similarity of at most `r round(max(all_pairs[similarity < 0.925]$similarity), 2)` and are not detected. `r all_pairs[pair == "both coordinated" & similarity > 0.999 & time_diff > 180, .N]` identical pairs of coordinated accounts are missed because they were posted more than 180 seconds apart, while `r all_pairs[pair == "both normal" & similarity >= 0.925 & time_diff <= 180, .N]` pairs of normal accounts are detected.
+In the toy data, coorsim detects `r nrow(sim_dt)` pairs. Each pair consists of two posts from two different accounts. `r sim_dt[content == content_y, .N]` pairs have exactly the same text, and `r sim_dt[content != content_y, .N]` pairs express the same message in different words. `r all_pairs[pair == "both coordinated" & similarity > 0.999 & time_diff > 180, .N]` identical pairs of coordinated accounts are missed because they were posted more than 180 seconds apart, while `r all_pairs[pair == "both normal" & similarity >= 0.875 & time_diff <= 180, .N]` pairs of normal accounts are detected.
 
 ## 3.3. Detecting coordinated communities
 
@@ -408,7 +408,7 @@ sessionInfo()
 <label><input type="radio" name="quiz-2" value="4"> 4. It compares the meaning of posts</label><br>
 <p></p></div>
 <div class="quiz"><p><b>Q3. When are two posts counted as similar in this tutorial?</b></p>
-<label><input type="radio" name="quiz-3" value="1"> 1. Posted within 180 seconds, with a similarity of at least 0.925</label><br>
+<label><input type="radio" name="quiz-3" value="1"> 1. Posted within 180 seconds, with a similarity of at least 0.875</label><br>
 <label><input type="radio" name="quiz-3" value="2"> 2. Posted on the same day</label><br>
 <label><input type="radio" name="quiz-3" value="3"> 3. Posted by accounts that follow each other</label><br>
 <label><input type="radio" name="quiz-3" value="4"> 4. They contain the same hashtag</label><br>
