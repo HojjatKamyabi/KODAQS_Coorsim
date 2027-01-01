@@ -8,7 +8,7 @@ sim_dt <- coorsim::detect_cosimilarity(
   data = tweets_df,
   embeddings = emb_file,
   time_window = 180, # 3 Minutes 
-  min_simil = 0.925, 
+  min_simil = 0.875, 
   min_participation = 1,
   post_id = "post_id",
   account_id = "account_id",
